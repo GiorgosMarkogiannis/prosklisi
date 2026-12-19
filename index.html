@@ -17,7 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='%23ff8fb8'><circle cx='16' cy='8' r='6'/><circle cx='24' cy='14' r='6'/><circle cx='21' cy='23' r='6'/><circle cx='11' cy='23' r='6'/><circle cx='8' cy='14' r='6'/></g><circle cx='16' cy='16' r='4.5' fill='%23ffd35c'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Noto+Serif+Display:ital,wght@0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html, body { height: 100%; overflow: hidden; }
@@ -59,7 +59,9 @@
   .hidden { display: none !important; }
 
   /* the envelope */
-  #intro { gap: 26px; transition: opacity .7s ease, transform .7s ease; }
+  #intro { gap: 26px; opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity 1s ease, transform 1s ease; }
+  #intro { justify-content: flex-start; padding-top: max(14vh, 90px); }
+  #intro.in { opacity: 1; transform: none; pointer-events: auto; }
   #intro.gone { opacity: 0; transform: scale(1.08); pointer-events: none; }
   .hello { font-size: clamp(20px, 5.6vw, 28px); font-weight: 700; text-align: center; text-shadow: 0 2px 14px rgba(255, 120, 180, .45); }
   .tap { font-size: 14px; opacity: .8; animation: pulse 1.8s ease-in-out infinite; }
@@ -68,14 +70,14 @@
   @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-10px) rotate(1.5deg); } }
   .open .env-wrap { animation: none; }
   .env { position: relative; width: min(76vw, 320px); aspect-ratio: 1.45; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .45)); }
-  .env .back { position: absolute; inset: 0; border-radius: 12px; background: linear-gradient(160deg, #f9c9d9, #eaa2bd); }
+  .env .back { position: absolute; inset: 0; border-radius: 12px; background: linear-gradient(160deg, #f4e4dc, #e8cfc4); }
   .env .letter { position: absolute; left: 7%; right: 7%; top: 7%; height: 86%; border-radius: 8px; z-index: 2;
-    background: linear-gradient(#fffdf8, #fff4ea); color: #c2416f; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(#fffdf8, #fbf3ea); color: #7a2a4c; font-family: 'Noto Serif Display', Georgia, serif; font-style: italic; font-weight: 400; display: flex; align-items: center; justify-content: center;
     font-weight: 700; font-size: clamp(16px, 4.6vw, 22px); transition: transform 1s cubic-bezier(.3, .8, .3, 1) .55s; }
   .env .front { position: absolute; inset: 0; z-index: 3; border-radius: 12px;
-    background: linear-gradient(200deg, #fbd6e2, #f0aac4); clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%); }
+    background: linear-gradient(200deg, #faefe9, #efdcd3); clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%); }
   .env .flap { position: absolute; left: 0; right: 0; top: 0; height: 62%; z-index: 4; transform-origin: 50% 0;
-    background: linear-gradient(180deg, #f6b6cc, #ee9ab9); clip-path: polygon(0 0, 100% 0, 50% 100%);
+    background: linear-gradient(180deg, #f1dcd2, #e6c8bc); clip-path: polygon(0 0, 100% 0, 50% 100%);
     border-radius: 12px 12px 0 0; transition: transform .65s ease-in, z-index 0s .33s; }
   .env .seal { position: absolute; left: 50%; top: 62%; width: 46px; height: 46px; margin: -26px 0 0 -23px; z-index: 5;
     transition: opacity .3s, transform .3s; }
@@ -83,39 +85,43 @@
   .open .env .seal { opacity: 0; transform: scale(.4); }
   .open .env .letter { transform: translateY(-58%); }
 
-  /* the invitation card */
-  #invite { justify-content: flex-start; padding-top: max(15vh, 100px); }
-  .card { width: min(88vw, 400px); text-align: center; padding: 26px 22px 24px; border-radius: 26px;
-    background: rgba(32, 22, 72, .72); border: 1px solid rgba(255, 200, 230, .25);
-    box-shadow: 0 10px 40px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .08);
-    opacity: 0; transform: translateY(18px) scale(.96); transition: opacity .9s ease, transform .9s cubic-bezier(.3, 1.3, .5, 1); }
+  /* the invitation card: ivory paper, a thin gold frame, serif letters */
+  #invite { justify-content: flex-start; padding-top: max(13vh, 90px); }
+  .card { position: relative; width: min(86vw, 370px); text-align: center; padding: 30px 26px 30px; border-radius: 6px;
+    background: linear-gradient(180deg, #fffaf3, #f7ede2); color: #4a2338;
+    box-shadow: 0 26px 60px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .7);
+    opacity: 0; transform: translateY(22px); transition: opacity 1.2s ease, transform 1.2s cubic-bezier(.2, .8, .3, 1); }
+  .card::before, .card::after { content: ''; position: absolute; pointer-events: none; border-radius: 3px; }
+  .card::before { inset: 10px; border: 1px solid rgba(176, 138, 74, .6); }
+  .card::after { inset: 14px; border: 1px solid rgba(176, 138, 74, .25); }
   .show .card { opacity: 1; transform: none; }
-  .small { font-size: 15px; opacity: .85; letter-spacing: .3px; }
-  .big { font-size: clamp(30px, 9vw, 42px); font-weight: 700; margin: 10px 0 14px; line-height: 1.2;
-    background: linear-gradient(90deg, #ffd1e6, #ff8fbf, #ffc6a8); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .when { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; font-weight: 700; font-size: 16px;
-    background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18); }
-  .words span { display: inline-block; opacity: 0; transform: translateY(8px); transition: opacity .5s ease, transform .5s ease; }
+  .ornament { display: block; width: 130px; height: 36px; margin: 2px auto 14px; }
+  .title { font-family: 'Noto Serif Display', Georgia, serif; font-weight: 400; font-size: clamp(28px, 8.4vw, 40px); line-height: 1.15; color: #5a1f3c; white-space: nowrap; }
+  .sub { font-family: 'Noto Serif Display', Georgia, serif; font-style: italic; font-weight: 300; font-size: clamp(23px, 6.6vw, 29px); color: #8a4a64; margin-top: 10px; }
+  .rule { position: relative; width: 58%; height: 1px; margin: 24px auto 0; background: linear-gradient(90deg, transparent, #c3a062, transparent); }
+  .rule::after { content: ''; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; transform: rotate(45deg); background: #c3a062; }
+  .words span { display: inline-block; opacity: 0; transform: translateY(8px); transition: opacity .7s ease, transform .7s ease; }
   .show .words span { opacity: 1; transform: none; }
-  .buttons { position: relative; display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 24px; min-height: 64px;
-    opacity: 0; transition: opacity .8s ease 2.6s; }
+  .buttons { position: relative; display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 24px; min-height: 60px;
+    opacity: 0; transition: opacity 1s ease 2.4s; }
   .show .buttons { opacity: 1; }
-  button { font-family: inherit; font-weight: 700; border: 0; border-radius: 999px; cursor: pointer; touch-action: manipulation; }
-  #yes { font-size: 22px; padding: 14px 34px; color: #fff; background: linear-gradient(135deg, #ff7eb3, #ff5f8f);
-    box-shadow: 0 8px 24px rgba(255, 95, 143, .45), inset 0 1px 0 rgba(255, 255, 255, .35); transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
-  #yes:active { filter: brightness(.95); }
-  #no { font-size: 17px; padding: 11px 22px; color: #e9e2ff; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .22);
+  button { font-family: 'Noto Serif Display', Georgia, serif; border: 0; border-radius: 999px; cursor: pointer; touch-action: manipulation; }
+  #yes { font-size: 21px; font-weight: 500; letter-spacing: .03em; padding: 12px 38px; color: #fffaf3; background: linear-gradient(135deg, #9a3160, #6d1f42);
+    box-shadow: 0 8px 22px rgba(109, 31, 66, .35), inset 0 1px 0 rgba(255, 255, 255, .25); transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+  #yes:active { filter: brightness(1.08); }
+  #no { font-size: 18px; font-weight: 400; padding: 10px 24px; color: #7a5664; background: #f5ebdf; border: 1px solid #d8c2a6;
     transition: transform .35s cubic-bezier(.3, 1.4, .5, 1), opacity .3s; white-space: nowrap; }
-  #no.loose { position: fixed; z-index: 20; transition: left .32s cubic-bezier(.3, 1.3, .5, 1), top .32s cubic-bezier(.3, 1.3, .5, 1), transform .32s ease; }
+  #no.loose { position: fixed; z-index: 20; box-shadow: 0 4px 14px rgba(0, 0, 0, .3);
+    transition: left .32s cubic-bezier(.3, 1.3, .5, 1), top .32s cubic-bezier(.3, 1.3, .5, 1), transform .32s ease; }
 
   /* after "yes" */
-  .yay .big { font-size: clamp(34px, 10vw, 46px); }
-  .yay-text { font-size: 18px; line-height: 1.6; }
-  .yay-text b { color: #ffc2dc; }
+  .yay-small { font-family: 'Noto Serif Display', Georgia, serif; font-style: italic; font-size: 19px; color: #a07a3c; margin-bottom: 6px; }
+  .yay .sub { font-size: clamp(20px, 5.8vw, 25px); line-height: 1.4; }
 
   /* answers page for the sender */
   #answers { justify-content: flex-start; padding-top: 10vh; }
   #answers .card { opacity: 1; transform: none; text-align: left; }
+  #answers li { border-color: rgba(120, 80, 60, .18) !important; }
   #answers h2 { font-size: 22px; margin-bottom: 14px; text-align: center; }
   #answers li { list-style: none; padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, .12); font-size: 15px; line-height: 1.5; }
   #answers li:last-child { border-bottom: 0; }
@@ -150,9 +156,9 @@
       <div class="front"></div>
       <div class="flap"></div>
       <svg class="seal" viewBox="-24 -24 48 48">
-        <circle r="22" fill="#d94b7b"/><circle r="18" fill="none" stroke="#f58fb2" stroke-width="1.5" stroke-dasharray="3 3"/>
-        <g fill="#ffe3ee"><ellipse cx="0" cy="-7" rx="4.5" ry="7"/><ellipse cx="0" cy="-7" rx="4.5" ry="7" transform="rotate(72)"/><ellipse cx="0" cy="-7" rx="4.5" ry="7" transform="rotate(144)"/><ellipse cx="0" cy="-7" rx="4.5" ry="7" transform="rotate(216)"/><ellipse cx="0" cy="-7" rx="4.5" ry="7" transform="rotate(288)"/></g>
-        <circle r="3.6" fill="#ffd35c"/>
+        <circle r="22" fill="#8e2c55"/><circle r="18" fill="none" stroke="#c9a96e" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <g fill="#f6e3ea"><ellipse cx="0" cy="-7" rx="4.5" ry="7"/><ellipse cx="0" cy="-7" rx="4.5" ry="7" transform="rotate(72)"/><ellipse cx="0" cy="-7" rx="4.5" ry="7" transform="rotate(144)"/><ellipse cx="0" cy="-7" rx="4.5" ry="7" transform="rotate(216)"/><ellipse cx="0" cy="-7" rx="4.5" ry="7" transform="rotate(288)"/></g>
+        <circle r="3.6" fill="#e2c27a"/>
       </svg>
     </div>
   </div>
@@ -162,9 +168,19 @@
 <!-- 2. the invitation -->
 <div id="invite" class="screen hidden">
   <div class="card" id="card">
-    <div class="small words" id="w1">Αυτή την Κυριακή</div>
-    <div class="big words" id="w2">Πάμε μια βόλτα;</div>
-    <div class="when">🕖 Κυριακή · 7 το απόγευμα</div>
+    <svg class="ornament" viewBox="-65 -18 130 36" aria-hidden="true">
+      <defs><g id="sprig">
+        <path d="M7 3 C18 9 33 8 54 -3" fill="none" stroke="#b9975b" stroke-width="1" stroke-linecap="round"/>
+        <g fill="#c4a467"><ellipse cx="22" cy="7.5" rx="5.5" ry="2" transform="rotate(14 22 7.5)"/><ellipse cx="33" cy="3" rx="5" ry="1.8" transform="rotate(-28 33 3)"/><ellipse cx="44" cy="2.2" rx="4.6" ry="1.7" transform="rotate(12 44 2.2)"/></g>
+        <circle cx="55" cy="-3.5" r="1.8" fill="#d98ca8"/>
+      </g></defs>
+      <use href="#sprig"/><use href="#sprig" transform="scale(-1 1)"/>
+      <g fill="#d98ca8"><ellipse cx="0" cy="-5.5" rx="3.4" ry="5.5"/><ellipse cx="0" cy="-5.5" rx="3.4" ry="5.5" transform="rotate(72)"/><ellipse cx="0" cy="-5.5" rx="3.4" ry="5.5" transform="rotate(144)"/><ellipse cx="0" cy="-5.5" rx="3.4" ry="5.5" transform="rotate(216)"/><ellipse cx="0" cy="-5.5" rx="3.4" ry="5.5" transform="rotate(288)"/></g>
+      <circle r="2.8" fill="#e2c27a"/>
+    </svg>
+    <div class="title words" id="w1">Κυριακή στις 7,</div>
+    <div class="sub words" id="w2">εκεί που σε περίμενα</div>
+    <div class="rule"></div>
     <div class="buttons" id="buttons">
       <button id="yes">Ναι! 🌸</button>
       <button id="no">Όχι</button>
@@ -354,8 +370,8 @@
     $('#intro').classList.add('open');
     const r = $('.env').getBoundingClientRect();
     setTimeout(() => burst(r.left + r.width / 2, r.top + r.height * 0.3, 70), 650);
-    setTimeout(() => { $('#intro').classList.add('gone'); $('#garden').classList.add('grow'); }, 1800);
-    setTimeout(() => { $('#intro').classList.add('hidden'); showInvite(); }, 2500);
+    setTimeout(() => $('#intro').classList.add('gone'), 1700);
+    setTimeout(() => { $('#intro').classList.add('hidden'); showInvite(); }, 2400);
   }
   $('#envelope').addEventListener('click', open);
   $('#envelope').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
@@ -368,13 +384,12 @@
   function showInvite() {
     const inv = $('#invite'); inv.classList.remove('hidden');
     let k = 0;
-    for (const id of ['#w1', '#w2']) { const n = $(id); if (n) for (const s of n.querySelectorAll('span')) s.style.transitionDelay = `${0.5 + 0.22 * k++}s`; }
+    for (const id of ['#w1', '#w2']) { const n = $(id); if (n) for (const s of n.querySelectorAll('span')) s.style.transitionDelay = `${0.6 + 0.3 * k++}s`; }
     requestAnimationFrame(() => requestAnimationFrame(() => inv.classList.add('show')));
   }
 
   // ---------- the "no" that runs away and gets smaller ----------
   const no = $('#no'), yes = $('#yes');
-  const NO_TEXTS = ['Όχι', 'Σίγουρα;', 'Ξανασκέψου 🙂', 'Έχει λουλούδια!', 'Μα γιατί; 🥺', 'Πάτα το Ναι 😊', 'Όχι', '…', '🙈'];
   let tries = 0, lastDodge = -1e9;
   function dodge(e) {
     if (e) { e.preventDefault(); e.stopPropagation(); }
@@ -390,7 +405,6 @@
       no.classList.add('loose');
       no.getBoundingClientRect();
     }
-    no.textContent = NO_TEXTS[Math.min(tries, NO_TEXTS.length - 1)];
     const r = no.getBoundingClientRect(), y = yes.getBoundingClientRect();
     const bw = r.width, bh = r.height, m = 16;
     let x = 0, t = 0;
@@ -425,8 +439,8 @@
   function showYes() {
     const card = $('#card');
     card.classList.add('yay');
-    card.innerHTML = `<div class="small">Τέλεια!</div><div class="big">Ναιιι! 🌷</div>
-      <div class="yay-text">Τα λέμε την <b>Κυριακή στις 7</b> το απόγευμα ✨</div>`;
+    card.innerHTML = `<svg class="ornament" viewBox="-65 -18 130 36" aria-hidden="true"><defs><g id="sprig"><path d="M7 3 C18 9 33 8 54 -3" fill="none" stroke="#b9975b" stroke-width="1" stroke-linecap="round"/><g fill="#c4a467"><ellipse cx="22" cy="7.5" rx="5.5" ry="2" transform="rotate(14 22 7.5)"/><ellipse cx="33" cy="3" rx="5" ry="1.8" transform="rotate(-28 33 3)"/><ellipse cx="44" cy="2.2" rx="4.6" ry="1.7" transform="rotate(12 44 2.2)"/></g><circle cx="55" cy="-3.5" r="1.8" fill="#d98ca8"/></g></defs><use href="#sprig"/><use href="#sprig" transform="scale(-1 1)"/><g fill="#d98ca8"><ellipse cx="0" cy="-5.5" rx="3.4" ry="5.5"/><ellipse cx="0" cy="-5.5" rx="3.4" ry="5.5" transform="rotate(72)"/><ellipse cx="0" cy="-5.5" rx="3.4" ry="5.5" transform="rotate(144)"/><ellipse cx="0" cy="-5.5" rx="3.4" ry="5.5" transform="rotate(216)"/><ellipse cx="0" cy="-5.5" rx="3.4" ry="5.5" transform="rotate(288)"/></g><circle r="2.8" fill="#e2c27a"/></svg><div class="yay-small">Τέλεια!</div><div class="title">Ναιιι! 🌷</div>
+      <div class="sub">Τα λέμε την Κυριακή στις 7 το απόγευμα ✨</div><div class="rule"></div>`;
   }
 
   // ---------- the sender's page: what was pressed and when ----------
@@ -456,6 +470,7 @@
   resize();
   addEventListener('resize', resize);
   requestAnimationFrame(frame);
+  const grow = () => $('#garden').classList.add('grow');
   let saidBefore = false; try { saidBefore = localStorage.getItem('volta_yes') === '1'; } catch (e) {}
   if (ANSWERS) {
     $('#intro').classList.add('hidden'); $('#answers').classList.remove('hidden');
@@ -463,8 +478,12 @@
     loadAnswers(); setInterval(loadAnswers, 15000);
   } else if (saidBefore && !TEST) {
     // opened again after saying yes: straight to the happy card
-    $('#intro').classList.add('hidden'); $('#garden').classList.add('grow');
+    $('#intro').classList.add('hidden'); grow();
     showYes(); showInvite();
+  } else {
+    // first the flowers grow, then the envelope comes in
+    setTimeout(grow, 300);
+    setTimeout(() => $('#intro').classList.add('in'), 3400);
   }
   window.__inv = { open, dodge, yes: () => yes.click() };
 })();
