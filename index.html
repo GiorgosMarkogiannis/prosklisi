@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1440">
+<title>Μια πρόσκληση 🌸</title>
+<meta name="description" content="Έχεις μια πρόσκληση 💌">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Μια πρόσκληση 🌸">
+<meta property="og:description" content="Έχεις μια πρόσκληση 💌">
+<meta property="og:url" content="https://giorgosmarkogiannis.github.io/volta-kyriaki/">
+<meta property="og:image" content="https://giorgosmarkogiannis.github.io/volta-kyriaki/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='%23ff8fb8'><circle cx='16' cy='8' r='6'/><circle cx='24' cy='14' r='6'/><circle cx='21' cy='23' r='6'/><circle cx='11' cy='23' r='6'/><circle cx='8' cy='14' r='6'/></g><circle cx='16' cy='16' r='4.5' fill='%23ffd35c'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    font-family: 'Comfortaa', system-ui, sans-serif; color: #fff7fb; user-select: none; -webkit-user-select: none;
+    background: radial-gradient(120% 80% at 50% 0%, #3a2a78 0%, #241a55 40%, #140f33 75%, #0d0a24 100%);
+  }
+  #sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
+  .moon { position: fixed; top: 5vh; right: 8vw; width: 46px; height: 46px; border-radius: 50%; z-index: 1;
+    background: radial-gradient(circle at 35% 35%, #fffbe8, #f3e2a6 70%);
+    box-shadow: 0 0 30px 8px rgba(255, 240, 190, .35), 0 0 90px 30px rgba(255, 240, 190, .12); }
+  .moon::after { content: ''; position: absolute; width: 11px; height: 11px; border-radius: 50%; left: 25px; top: 12px; background: rgba(200, 180, 120, .35); box-shadow: -14px 16px 0 -2px rgba(200, 180, 120, .3); }
+
+  /* string of little lights across the top */
+  #lights { position: fixed; top: 0; left: 0; width: 100%; height: 90px; z-index: 1; pointer-events: none; }
+  #lights circle.bulb { animation: twinkle 2.4s ease-in-out infinite; }
+  @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+
+  /* the garden */
+  #garden { position: fixed; left: 0; right: 0; bottom: 0; width: 100%; height: 46vh; height: 46dvh; z-index: 2; pointer-events: none; overflow: visible; }
+  .sway { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 4s ease-in-out infinite alternate; }
+  @keyframes sway { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+  .stem { fill: none; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .grow .stem { animation: grow 1.3s cubic-bezier(.3, .7, .4, 1) forwards; }
+  @keyframes grow { to { stroke-dashoffset: 0; } }
+  .leaf, .head { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(0); }
+  .head { transform-origin: 50% 50%; }
+  .grow .leaf { animation: pop .6s cubic-bezier(.3, 1.6, .5, 1) forwards; }
+  .grow .head { animation: bloom 1s cubic-bezier(.3, 1.5, .5, 1) forwards; }
+  @keyframes pop { to { transform: scale(1); } }
+  @keyframes bloom { from { transform: scale(0) rotate(-70deg); } to { transform: scale(1) rotate(0); } }
+  .glow { opacity: 0; }
+  .grow .glow { animation: glowin 1.2s ease forwards, breathe 3s ease-in-out 1.2s infinite alternate; }
+  @keyframes glowin { to { opacity: .55; } }
+  @keyframes breathe { from { opacity: .55; } to { opacity: .25; } }
+
+  /* screens */
+  .screen { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
+  .hidden { display: none !important; }
+
+  /* the envelope */
+  #intro { gap: 26px; transition: opacity .7s ease, transform .7s ease; }
+  #intro.gone { opacity: 0; transform: scale(1.08); pointer-events: none; }
+  .hello { font-size: clamp(20px, 5.6vw, 28px); font-weight: 700; text-align: center; text-shadow: 0 2px 14px rgba(255, 120, 180, .45); }
+  .tap { font-size: 14px; opacity: .8; animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+  .env-wrap { perspective: 900px; cursor: pointer; animation: bob 3s ease-in-out infinite; }
+  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-10px) rotate(1.5deg); } }
+  .open .env-wrap { animation: none; }
+  .env { position: relative; width: min(76vw, 320px); aspect-ratio: 1.45; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .45)); }
+  .env .back { position: absolute; inset: 0; border-radius: 12px; background: linear-gradient(160deg, #f9c9d9, #eaa2bd); }
+  .env .letter { position: absolute; left: 7%; right: 7%; top: 7%; height: 86%; border-radius: 8px; z-index: 2;
+    background: linear-gradient(#fffdf8, #fff4ea); color: #c2416f; display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: clamp(16px, 4.6vw, 22px); transition: transform 1s cubic-bezier(.3, .8, .3, 1) .55s; }
+  .env .front { position: absolute; inset: 0; z-index: 3; border-radius: 12px;
+    background: linear-gradient(200deg, #fbd6e2, #f0aac4); clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%); }
+  .env .flap { position: absolute; left: 0; right: 0; top: 0; height: 62%; z-index: 4; transform-origin: 50% 0;
+    background: linear-gradient(180deg, #f6b6cc, #ee9ab9); clip-path: polygon(0 0, 100% 0, 50% 100%);
+    border-radius: 12px 12px 0 0; transition: transform .65s ease-in, z-index 0s .33s; }
+  .env .seal { position: absolute; left: 50%; top: 62%; width: 46px; height: 46px; margin: -26px 0 0 -23px; z-index: 5;
+    transition: opacity .3s, transform .3s; }
+  .open .env .flap { transform: rotateX(180deg); z-index: 1; }
+  .open .env .seal { opacity: 0; transform: scale(.4); }
+  .open .env .letter { transform: translateY(-58%); }
+
+  /* the invitation card */
+  #invite { justify-content: flex-start; padding-top: max(15vh, 100px); }
+  .card { width: min(88vw, 400px); text-align: center; padding: 26px 22px 24px; border-radius: 26px;
+    background: rgba(32, 22, 72, .72); border: 1px solid rgba(255, 200, 230, .25);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .08);
+    opacity: 0; transform: translateY(18px) scale(.96); transition: opacity .9s ease, transform .9s cubic-bezier(.3, 1.3, .5, 1); }
+  .show .card { opacity: 1; transform: none; }
+  .small { font-size: 15px; opacity: .85; letter-spacing: .3px; }
+  .big { font-size: clamp(30px, 9vw, 42px); font-weight: 700; margin: 10px 0 14px; line-height: 1.2;
+    background: linear-gradient(90deg, #ffd1e6, #ff8fbf, #ffc6a8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .when { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; font-weight: 700; font-size: 16px;
+    background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18); }
+  .words span { display: inline-block; opacity: 0; transform: translateY(8px); transition: opacity .5s ease, transform .5s ease; }
+  .show .words span { opacity: 1; transform: none; }
+  .buttons { position: relative; display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 24px; min-height: 64px;
+    opacity: 0; transition: opacity .8s ease 2.6s; }
+  .show .buttons { opacity: 1; }
+  button { font-family: inherit; font-weight: 700; border: 0; border-radius: 999px; cursor: pointer; touch-action: manipulation; }
+  #yes { font-size: 22px; padding: 14px 34px; color: #fff; background: linear-gradient(135deg, #ff7eb3, #ff5f8f);
+    box-shadow: 0 8px 24px rgba(255, 95, 143, .45), inset 0 1px 0 rgba(255, 255, 255, .35); transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+  #yes:active { filter: brightness(.95); }
+  #no { font-size: 17px; padding: 11px 22px; color: #e9e2ff; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .22);
+    transition: transform .35s cubic-bezier(.3, 1.4, .5, 1), opacity .3s; white-space: nowrap; }
+  #no.loose { position: fixed; z-index: 20; transition: left .32s cubic-bezier(.3, 1.3, .5, 1), top .32s cubic-bezier(.3, 1.3, .5, 1), transform .32s ease; }
+
+  /* after "yes" */
+  .yay .big { font-size: clamp(34px, 10vw, 46px); }
+  .yay-text { font-size: 18px; line-height: 1.6; }
+  .yay-text b { color: #ffc2dc; }
+
+  /* answers page for the sender */
+  #answers { justify-content: flex-start; padding-top: 10vh; }
+  #answers .card { opacity: 1; transform: none; text-align: left; }
+  #answers h2 { font-size: 22px; margin-bottom: 14px; text-align: center; }
+  #answers li { list-style: none; padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, .12); font-size: 15px; line-height: 1.5; }
+  #answers li:last-child { border-bottom: 0; }
+  #answers .t { opacity: .7; font-size: 13px; }
+
+  @media (orientation: landscape) { #garden { height: 34vh; } #invite { padding-top: 10vh; } }
+  @media (prefers-reduced-motion: reduce) {
+    .env-wrap, .sway, .tap { animation: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="moon"></div>
+<svg id="lights" aria-hidden="true"></svg>
+<svg id="garden" aria-hidden="true">
+  <defs>
+    <radialGradient id="glowGrad"><stop offset="0" stop-color="#ffd6ea" stop-opacity=".9"/><stop offset="1" stop-color="#ffd6ea" stop-opacity="0"/></radialGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f3a3a"/><stop offset="1" stop-color="#0e1d22"/></linearGradient>
+  </defs>
+  <g id="flowers"></g>
+  <path id="ground" fill="url(#hill)"/>
+</svg>
+
+<!-- 1. the envelope -->
+<div id="intro" class="screen">
+  <div class="hello">Έχεις μια πρόσκληση 💌</div>
+  <div class="env-wrap" id="envelope" role="button" aria-label="Άνοιξε την πρόσκληση" tabindex="0">
+    <div class="env">
+      <div class="back"></div>
+      <div class="letter">Για σένα 🌸</div>
+      <div class="front"></div>
+      <div class="flap"></div>
+      <svg class="seal" viewBox="-24 -24 48 48">
+        <circle r="22" fill="#d94b7b"/><circle r="18" fill="none" stroke="#f58fb2" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <g fill="#ffe3ee"><ellipse cx="0" cy="-7" rx="4.5" ry="7"/><ellipse cx="0" cy="-7" rx="4.5" ry="7" transform="rotate(72)"/><ellipse cx="0" cy="-7" rx="4.5" ry="7" transform="rotate(144)"/><ellipse cx="0" cy="-7" rx="4.5" ry="7" transform="rotate(216)"/><ellipse cx="0" cy="-7" rx="4.5" ry="7" transform="rotate(288)"/></g>
+        <circle r="3.6" fill="#ffd35c"/>
+      </svg>
+    </div>
+  </div>
+  <div class="tap">πάτα τον φάκελο</div>
+</div>
+
+<!-- 2. the invitation -->
+<div id="invite" class="screen hidden">
+  <div class="card" id="card">
+    <div class="small words" id="w1">Αυτή την Κυριακή</div>
+    <div class="big words" id="w2">Πάμε μια βόλτα;</div>
+    <div class="when">🕖 Κυριακή · 7 το απόγευμα</div>
+    <div class="buttons" id="buttons">
+      <button id="yes">Ναι! 🌸</button>
+      <button id="no">Όχι</button>
+    </div>
+  </div>
+</div>
+
+<!-- for the sender: ?apantisi shows what was pressed -->
+<div id="answers" class="screen hidden">
+  <div class="card">
+    <h2>Απαντήσεις 💌</h2>
+    <ul id="list"><li>Φόρτωση…</li></ul>
+  </div>
+</div>
+
+<script>
+(() => {
+  // ---------- settings ----------
+  const DB = 'https://runner-88a3c-default-rtdb.europe-west1.firebasedatabase.app';
+  const q = new URLSearchParams(location.search);
+  const TEST = q.has('test');              // test pages never send anything
+  const ANSWERS = q.has('apantisi');       // the sender's page with the answers
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s) => document.querySelector(s);
+
+  // ---------- telling the sender what happened ----------
+  function send(ev, extra = {}) {
+    if (TEST) return;
+    try {
+      fetch(`${DB}/invite.json`, {
+        method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ev, t: { '.sv': 'timestamp' }, ...extra }),
+      }).catch(() => {});
+    } catch (e) { /* no network: the invitation still works */ }
+  }
+
+  // ---------- night sky: stars, fireflies and petals on one canvas ----------
+  const cv = $('#sky'), cx = cv.getContext('2d');
+  let W = 0, H = 0, dpr = 1;
+  const stars = [], flies = [], petals = [];
+  function resize() {
+    dpr = Math.min(2, devicePixelRatio || 1);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    stars.length = 0;
+    const n = Math.round(W * H / 4200);
+    for (let i = 0; i < n; i++) stars.push({ x: Math.random() * W, y: Math.random() * H * 0.7, r: Math.random() * 1.3 + 0.3, p: Math.random() * 6.28, s: 0.6 + Math.random() * 1.6 });
+    layoutGarden(); drawLights();
+  }
+  for (let i = 0; i < 16; i++) flies.push({ x: Math.random(), y: 0.62 + Math.random() * 0.33, p: Math.random() * 6.28, s: 0.3 + Math.random() * 0.5 });
+  const PETAL_COLORS = ['#ffb3d1', '#ff8fbf', '#ffd6e7', '#fff2f7', '#ffc1a6', '#e9b8ff'];
+  function addPetal(x, y, vx, vy) {
+    petals.push({ x, y, vx, vy, r: 5 + Math.random() * 6, a: Math.random() * 6.28, va: (Math.random() - 0.5) * 0.2,
+      w: Math.random() * 6.28, c: PETAL_COLORS[(Math.random() * PETAL_COLORS.length) | 0], life: 0 });
+  }
+  function burst(x, y, n) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, v = 2 + Math.random() * 6; addPetal(x, y, Math.cos(a) * v, Math.sin(a) * v - 3); } }
+  let raining = 0;
+  let shoot = null, nextShoot = 4;
+  let last = performance.now(), time = 0;
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now; time += dt;
+    cx.clearRect(0, 0, W, H);
+    for (const s of stars) {
+      cx.globalAlpha = reduce ? 0.8 : 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(s.p + time * s.s));
+      cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.28); cx.fill();
+    }
+    // a shooting star now and then
+    nextShoot -= dt;
+    if (!shoot && nextShoot < 0 && !reduce) { shoot = { x: Math.random() * W * 0.7, y: Math.random() * H * 0.25, t: 0 }; nextShoot = 6 + Math.random() * 8; }
+    if (shoot) {
+      shoot.t += dt; const k = shoot.t / 0.9;
+      const x = shoot.x + k * 260, y = shoot.y + k * 120;
+      const g = cx.createLinearGradient(x - 70, y - 32, x, y);
+      g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(255,255,255,.9)');
+      cx.globalAlpha = 1 - k; cx.strokeStyle = g; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(x - 70, y - 32); cx.lineTo(x, y); cx.stroke();
+      if (k >= 1) shoot = null;
+    }
+    // fireflies
+    for (const f of flies) {
+      const x = (f.x + 0.04 * Math.sin(time * f.s + f.p)) * W, y = (f.y + 0.02 * Math.cos(time * f.s * 1.3 + f.p)) * H;
+      const a = 0.35 + 0.65 * Math.max(0, Math.sin(time * 1.5 * f.s + f.p));
+      cx.globalAlpha = a * 0.35; cx.fillStyle = '#ffe98a'; cx.beginPath(); cx.arc(x, y, 7, 0, 6.28); cx.fill();
+      cx.globalAlpha = a; cx.beginPath(); cx.arc(x, y, 1.8, 0, 6.28); cx.fill();
+    }
+    // petals
+    if (raining > 0) { raining -= dt; if (Math.random() < dt * 40) addPetal(Math.random() * W, -12, (Math.random() - 0.5) * 1, 1 + Math.random() * 1.5); }
+    for (let i = petals.length - 1; i >= 0; i--) {
+      const p = petals[i];
+      p.life += dt; p.w += dt * 2;
+      p.vy = Math.min(p.vy + 9 * dt, 2.2); p.vx *= 0.985;
+      p.x += (p.vx + Math.sin(p.w) * 0.8) * 60 * dt; p.y += p.vy * 60 * dt; p.a += p.va;
+      if (p.y > H + 20 || p.life > 12) { petals.splice(i, 1); continue; }
+      cx.globalAlpha = Math.min(1, (12 - p.life) / 2);
+      cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.scale(1, 0.55 + 0.45 * Math.abs(Math.sin(p.w)));
+      cx.fillStyle = p.c; cx.beginPath(); cx.ellipse(0, 0, p.r, p.r * 0.6, 0, 0, 6.28); cx.fill(); cx.restore();
+    }
+    cx.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  }
+
+  // ---------- little lights across the top ----------
+  function drawLights() {
+    const svg = $('#lights'); const w = W, n = Math.max(7, Math.round(w / 52));
+    svg.setAttribute('viewBox', `0 0 ${w} 90`);
+    const y = (x) => 8 + 38 * Math.sin(Math.PI * x / w);
+    let d = `M0 ${y(0)}`; for (let x = 0; x <= w; x += 8) d += ` L${x} ${y(x)}`;
+    const cols = ['#ffd36e', '#ff9ec7', '#9fe0ff', '#c8a6ff', '#ffe7a8'];
+    let html = `<path d="${d}" stroke="rgba(255,255,255,.25)" stroke-width="1" fill="none"/>`;
+    for (let i = 1; i < n; i++) {
+      const x = i * w / n, c = cols[i % cols.length];
+      html += `<circle cx="${x}" cy="${y(x) + 6}" r="9" fill="${c}" opacity=".18"/><circle class="bulb" cx="${x}" cy="${y(x) + 6}" r="3.6" fill="${c}" style="animation-delay:${(i * 0.37) % 2.4}s"/>`;
+    }
+    svg.innerHTML = html;
+  }
+
+  // ---------- the garden ----------
+  const GH = 260; let GW = 400;
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+  const KINDS = ['daisy', 'tulip', 'poppy', 'cosmos', 'lavender', 'daisy', 'tulip', 'cosmos', 'poppy'];
+  const plants = [];
+  function buildGarden() {
+    const g = $('#flowers');
+    const count = 13;
+    for (let i = 0; i < count; i++) {
+      const kind = KINDS[i % KINDS.length];
+      const fx = (i + 0.5) / count + (Math.random() - 0.5) * 0.04;
+      const h = 95 + Math.random() * 95 * (i % 2 ? 0.8 : 1.1);
+      const bend = (Math.random() - 0.5) * 34;
+      const outer = el('g', {}, g);
+      const sway = el('g', { class: 'sway', style: `animation-duration:${3.2 + Math.random() * 2}s;animation-delay:-${Math.random() * 4}s` }, outer);
+      const delay = 0.15 + (i % 2 ? 0.35 : 0) + Math.random() * 0.5;
+      el('path', { class: 'stem', d: `M0 0 Q${bend} ${-h / 2} ${bend * 0.4} ${-h}`, stroke: '#3f8f5c', 'stroke-width': kind === 'lavender' ? 2.4 : 3.2, pathLength: 1, style: `animation-delay:${delay}s` }, sway);
+      for (const side of [-1, 1]) {
+        if (kind === 'lavender' && side > 0) continue;
+        const ly = -h * (0.3 + Math.random() * 0.2), lx = bend * 0.5 * (ly / -h) * 2 * 0.5;
+        el('path', { class: 'leaf', d: `M${lx} ${ly} q${side * 14} -6 ${side * 22} -20 q${-side * 16} 0 ${-side * 22} 20z`, fill: side < 0 ? '#4fa86c' : '#3d955a', style: `animation-delay:${delay + 0.5}s` }, sway);
+      }
+      const head = el('g', { transform: `translate(${bend * 0.4} ${-h})` }, sway);
+      el('circle', { class: 'glow', r: kind === 'lavender' ? 16 : 24, fill: 'url(#glowGrad)', style: `animation-delay:${delay + 1}s, ${delay + 2.2}s` }, head);
+      const hd = el('g', { class: 'head', style: `animation-delay:${delay + 0.95}s` }, head);
+      drawHead(kind, hd, i);
+      plants.push({ outer, fx });
+    }
+  }
+  function drawHead(kind, g, i) {
+    const pick = (a) => a[i % a.length];
+    if (kind === 'daisy') {
+      for (let k = 0; k < 14; k++) el('ellipse', { cx: 0, cy: -11, rx: 3.6, ry: 9, fill: '#fffaf5', transform: `rotate(${k * 360 / 14})` }, g);
+      el('circle', { r: 5.5, fill: '#ffcf3f' }, g); el('circle', { r: 3, fill: '#f5a623', opacity: 0.6 }, g);
+    } else if (kind === 'tulip') {
+      const c = pick(['#ff5f8f', '#ff8a5c', '#f7c94a', '#e0559b']);
+      el('path', { d: 'M-11 -2 C-13 -18 -7 -24 -4 -20 L0 -26 L4 -20 C7 -24 13 -18 11 -2 C7 7 -7 7 -11 -2Z', fill: c }, g);
+      el('path', { d: 'M-4 -20 C-2 -8 2 -8 4 -20 L0 -26Z', fill: '#fff', opacity: 0.18 }, g);
+    } else if (kind === 'poppy') {
+      const c = pick(['#ff3d3d', '#ff6a3d']);
+      for (let k = 0; k < 5; k++) el('circle', { cx: 0, cy: -8, r: 9, fill: c, transform: `rotate(${k * 72})` }, g);
+      el('circle', { r: 4.5, fill: '#2b1b2b' }, g);
+      for (let k = 0; k < 6; k++) el('circle', { cx: 0, cy: -6.5, r: 0.9, fill: '#2b1b2b', transform: `rotate(${k * 60 + 30})` }, g);
+    } else if (kind === 'cosmos') {
+      const c = pick(['#ff9fd0', '#d58bff', '#ffb6c8']);
+      for (let k = 0; k < 8; k++) el('path', { d: 'M0 -3 C-5 -8 -5 -15 -3 -17 L0 -15 L3 -17 C5 -15 5 -8 0 -3Z', fill: c, transform: `rotate(${k * 45}) scale(1.1)` }, g);
+      el('circle', { r: 4, fill: '#ffd35c' }, g);
+    } else { // lavender
+      for (let k = 0; k < 7; k++) {
+        el('ellipse', { cx: -2.5, cy: -k * 5, rx: 2.6, ry: 3.6, fill: k % 2 ? '#a98bff' : '#8f6df0' }, g);
+        el('ellipse', { cx: 2.5, cy: -k * 5 - 2.5, rx: 2.6, ry: 3.6, fill: k % 2 ? '#8f6df0' : '#b9a0ff' }, g);
+      }
+    }
+  }
+  function layoutGarden() {
+    const svg = $('#garden'); const r = svg.getBoundingClientRect();
+    GW = Math.max(200, GH * r.width / Math.max(1, r.height));
+    svg.setAttribute('viewBox', `0 0 ${GW} ${GH}`);
+    for (const p of plants) p.outer.setAttribute('transform', `translate(${p.fx * GW} ${GH - 14})`);
+    let d = `M0 ${GH - 22}`;
+    for (let x = 0; x <= GW; x += GW / 8) d += ` Q${x + GW / 16} ${GH - 30 + Math.sin(x) * 4} ${x + GW / 8} ${GH - 22}`;
+    $('#ground').setAttribute('d', d + ` L${GW} ${GH} L0 ${GH}Z`);
+  }
+
+  // ---------- opening the envelope ----------
+  let opened = false;
+  function open() {
+    if (opened) return; opened = true;
+    send('open');
+    $('#intro').classList.add('open');
+    const r = $('.env').getBoundingClientRect();
+    setTimeout(() => burst(r.left + r.width / 2, r.top + r.height * 0.3, 70), 650);
+    setTimeout(() => { $('#intro').classList.add('gone'); $('#garden').classList.add('grow'); }, 1800);
+    setTimeout(() => { $('#intro').classList.add('hidden'); showInvite(); }, 2500);
+  }
+  $('#envelope').addEventListener('click', open);
+  $('#envelope').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+
+  function splitWords(node) {
+    const words = node.textContent.split(' ');
+    node.textContent = '';
+    words.forEach((w, i) => { const s = document.createElement('span'); s.textContent = w; node.appendChild(s); if (i < words.length - 1) node.appendChild(document.createTextNode(' ')); });
+  }
+  function showInvite() {
+    const inv = $('#invite'); inv.classList.remove('hidden');
+    let k = 0;
+    for (const id of ['#w1', '#w2']) { const n = $(id); if (n) for (const s of n.querySelectorAll('span')) s.style.transitionDelay = `${0.5 + 0.22 * k++}s`; }
+    requestAnimationFrame(() => requestAnimationFrame(() => inv.classList.add('show')));
+  }
+
+  // ---------- the "no" that runs away and gets smaller ----------
+  const no = $('#no'), yes = $('#yes');
+  const NO_TEXTS = ['Όχι', 'Σίγουρα;', 'Ξανασκέψου 🙂', 'Έχει λουλούδια!', 'Μα γιατί; 🥺', 'Πάτα το Ναι 😊', 'Όχι', '…', '🙈'];
+  let tries = 0, lastDodge = -1e9;
+  function dodge(e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    // one tap fires several events (touch, pointer, click): count it once
+    const now = performance.now();
+    if (now - lastDodge < 300) return;
+    lastDodge = now;
+    tries++;
+    const scale = Math.max(0.28, Math.pow(0.82, tries));
+    if (!no.classList.contains('loose')) {
+      const r0 = no.getBoundingClientRect();
+      no.style.left = r0.left + 'px'; no.style.top = r0.top + 'px';
+      no.classList.add('loose');
+      no.getBoundingClientRect();
+    }
+    no.textContent = NO_TEXTS[Math.min(tries, NO_TEXTS.length - 1)];
+    const r = no.getBoundingClientRect(), y = yes.getBoundingClientRect();
+    const bw = r.width, bh = r.height, m = 16;
+    let x = 0, t = 0;
+    for (let k = 0; k < 30; k++) {
+      x = m + Math.random() * Math.max(1, innerWidth - bw - 2 * m);
+      t = m + 50 + Math.random() * Math.max(1, innerHeight * 0.75 - bh - 2 * m);
+      const far = Math.hypot(x - r.left, t - r.top) > 90;
+      const overYes = x < y.right + 10 && x + bw > y.left - 10 && t < y.bottom + 10 && t + bh > y.top - 10;
+      if (far && !overYes) break;
+    }
+    no.style.left = x + 'px'; no.style.top = t + 'px';
+    no.style.transform = `scale(${scale}) rotate(${(Math.random() - 0.5) * 24}deg)`;
+    yes.style.transform = `scale(${Math.min(1.45, 1 + tries * 0.06)})`;
+  }
+  no.addEventListener('pointerdown', dodge);
+  no.addEventListener('touchstart', dodge, { passive: false });
+  no.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') dodge(e); });
+  no.addEventListener('click', dodge);
+
+  // ---------- "yes" ----------
+  let said = false;
+  yes.addEventListener('click', () => {
+    if (said) return; said = true;
+    send('yes', { tries });
+    try { localStorage.setItem('volta_yes', '1'); } catch (e) {}
+    no.remove();
+    const r = yes.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2, 90);
+    raining = 6;
+    showYes();
+  });
+  function showYes() {
+    const card = $('#card');
+    card.classList.add('yay');
+    card.innerHTML = `<div class="small">Τέλεια!</div><div class="big">Ναιιι! 🌷</div>
+      <div class="yay-text">Τα λέμε την <b>Κυριακή στις 7</b> το απόγευμα ✨</div>`;
+  }
+
+  // ---------- the sender's page: what was pressed and when ----------
+  async function loadAnswers() {
+    const list = $('#list');
+    try {
+      const res = await fetch(`${DB}/invite.json`, { cache: 'no-store' });
+      if (!res.ok) throw new Error(res.status);
+      const data = (await res.json()) || {};
+      const items = Object.values(data).filter((x) => x && x.t).sort((a, b) => b.t - a.t);
+      if (!items.length) { list.innerHTML = '<li>Τίποτα ακόμα. Δεν έχει ανοίξει την πρόσκληση.</li>'; return; }
+      const fmt = (t) => new Date(t).toLocaleString('el-GR', { weekday: 'short', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' });
+      list.innerHTML = items.map((x) => {
+        const what = x.ev === 'yes'
+          ? `<b>Πάτησε ΝΑΙ! 🎉</b>${x.tries ? ` (πριν από αυτό κυνήγησε το «Όχι» ${x.tries} ${x.tries === 1 ? 'φορά' : 'φορές'})` : ''}`
+          : 'Άνοιξε τον φάκελο 💌';
+        return `<li>${what}<br><span class="t">${fmt(x.t)}</span></li>`;
+      }).join('');
+    } catch (e) {
+      list.innerHTML = '<li>Δεν φορτώνουν οι απαντήσεις. Έχουν μπει οι κανόνες στο Firebase;</li>';
+    }
+  }
+
+  // ---------- start ----------
+  splitWords($('#w1')); splitWords($('#w2'));
+  buildGarden();
+  resize();
+  addEventListener('resize', resize);
+  requestAnimationFrame(frame);
+  let saidBefore = false; try { saidBefore = localStorage.getItem('volta_yes') === '1'; } catch (e) {}
+  if (ANSWERS) {
+    $('#intro').classList.add('hidden'); $('#answers').classList.remove('hidden');
+    $('#garden').classList.add('grow');
+    loadAnswers(); setInterval(loadAnswers, 15000);
+  } else if (saidBefore && !TEST) {
+    // opened again after saying yes: straight to the happy card
+    $('#intro').classList.add('hidden'); $('#garden').classList.add('grow');
+    showYes(); showInvite();
+  }
+  window.__inv = { open, dodge, yes: () => yes.click() };
+})();
+</script>
+</body>
+</html>
