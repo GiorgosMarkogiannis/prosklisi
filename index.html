@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b1440">
 <title>Μια πρόσκληση 🌸</title>
-<meta name="description" content="Έχεις μια πρόσκληση 💌">
+<meta name="description" content="💌">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Μια πρόσκληση 🌸">
-<meta property="og:description" content="Έχεις μια πρόσκληση 💌">
+<meta property="og:description" content="💌">
 <meta property="og:url" content="https://giorgosmarkogiannis.github.io/prosklisi/">
 <meta property="og:image" content="https://giorgosmarkogiannis.github.io/prosklisi/preview.png">
 <meta property="og:image:width" content="1200">
@@ -60,11 +60,11 @@
 
   /* the envelope */
   #intro { gap: 26px; opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity 1s ease, transform 1s ease; }
-  #intro { justify-content: flex-start; padding-top: max(14vh, 90px); }
+  #intro { justify-content: flex-start; padding-top: max(18vh, 120px); }
   #intro.in { opacity: 1; transform: none; pointer-events: auto; }
   #intro.gone { opacity: 0; transform: scale(1.08); pointer-events: none; }
   .hello { font-size: clamp(20px, 5.6vw, 28px); font-weight: 700; text-align: center; text-shadow: 0 2px 14px rgba(255, 120, 180, .45); }
-  .tap { font-size: 14px; opacity: .8; animation: pulse 1.8s ease-in-out infinite; }
+  .tap { font-size: 16px; letter-spacing: .04em; opacity: .8; animation: pulse 1.8s ease-in-out infinite; }
   @keyframes pulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
   .env-wrap { perspective: 900px; cursor: pointer; animation: bob 3s ease-in-out infinite; }
   @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-10px) rotate(1.5deg); } }
@@ -148,7 +148,6 @@
 
 <!-- 1. the envelope -->
 <div id="intro" class="screen">
-  <div class="hello">Έχεις μια πρόσκληση 💌</div>
   <div class="env-wrap" id="envelope" role="button" aria-label="Άνοιξε την πρόσκληση" tabindex="0">
     <div class="env">
       <div class="back"></div>
@@ -162,7 +161,7 @@
       </svg>
     </div>
   </div>
-  <div class="tap">πάτα τον φάκελο</div>
+  <div class="tap">πάτα πάνω</div>
 </div>
 
 <!-- 2. the invitation -->
@@ -439,8 +438,7 @@
   function showYes() {
     const card = $('#card');
     card.classList.add('yay');
-    card.innerHTML = `<svg class="ornament" viewBox="-65 -18 130 36" aria-hidden="true"><defs><g id="sprig"><path d="M7 3 C18 9 33 8 54 -3" fill="none" stroke="#b9975b" stroke-width="1" stroke-linecap="round"/><g fill="#c4a467"><ellipse cx="22" cy="7.5" rx="5.5" ry="2" transform="rotate(14 22 7.5)"/><ellipse cx="33" cy="3" rx="5" ry="1.8" transform="rotate(-28 33 3)"/><ellipse cx="44" cy="2.2" rx="4.6" ry="1.7" transform="rotate(12 44 2.2)"/></g><circle cx="55" cy="-3.5" r="1.8" fill="#d98ca8"/></g></defs><use href="#sprig"/><use href="#sprig" transform="scale(-1 1)"/><g fill="#d98ca8"><ellipse cx="0" cy="-5.5" rx="3.4" ry="5.5"/><ellipse cx="0" cy="-5.5" rx="3.4" ry="5.5" transform="rotate(72)"/><ellipse cx="0" cy="-5.5" rx="3.4" ry="5.5" transform="rotate(144)"/><ellipse cx="0" cy="-5.5" rx="3.4" ry="5.5" transform="rotate(216)"/><ellipse cx="0" cy="-5.5" rx="3.4" ry="5.5" transform="rotate(288)"/></g><circle r="2.8" fill="#e2c27a"/></svg><div class="yay-small">Τέλεια!</div><div class="title">Ναιιι! 🌷</div>
-      <div class="sub">Τα λέμε την Κυριακή στις 7 ✨</div><div class="rule"></div>`;
+    card.innerHTML = `<svg class="ornament" viewBox="-65 -18 130 36" aria-hidden="true"><defs><g id="sprig"><path d="M7 3 C18 9 33 8 54 -3" fill="none" stroke="#b9975b" stroke-width="1" stroke-linecap="round"/><g fill="#c4a467"><ellipse cx="22" cy="7.5" rx="5.5" ry="2" transform="rotate(14 22 7.5)"/><ellipse cx="33" cy="3" rx="5" ry="1.8" transform="rotate(-28 33 3)"/><ellipse cx="44" cy="2.2" rx="4.6" ry="1.7" transform="rotate(12 44 2.2)"/></g><circle cx="55" cy="-3.5" r="1.8" fill="#d98ca8"/></g></defs><use href="#sprig"/><use href="#sprig" transform="scale(-1 1)"/><g fill="#d98ca8"><ellipse cx="0" cy="-5.5" rx="3.4" ry="5.5"/><ellipse cx="0" cy="-5.5" rx="3.4" ry="5.5" transform="rotate(72)"/><ellipse cx="0" cy="-5.5" rx="3.4" ry="5.5" transform="rotate(144)"/><ellipse cx="0" cy="-5.5" rx="3.4" ry="5.5" transform="rotate(216)"/><ellipse cx="0" cy="-5.5" rx="3.4" ry="5.5" transform="rotate(288)"/></g><circle r="2.8" fill="#e2c27a"/></svg><div class="title">Τα λέμε εκεί</div><div class="rule"></div>`;
   }
 
   // ---------- the sender's page: what was pressed and when ----------
